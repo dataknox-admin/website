@@ -8,6 +8,12 @@ export default {
       );
     }
 
+    if (url.pathname.startsWith('/lp')) {
+      return env.ASSETS.fetch(
+        new Request(url.origin + url.pathname + url.search, request)
+      );
+    }
+
     if (url.pathname.startsWith('/buyers-guide')) {
       return env.ASSETS.fetch(
         new Request(url.origin + '/buyers-guide/index.html' + url.search, request)
