@@ -1,12 +1,20 @@
 # Root-level config — Cloudflare Workers Builds runs from repo root.
 # Assets are served from the repo root so all sub-directories are bundled.
-# Sub-routes: www.dataknox.io/third-party-maintenance/*, /buyers-guide/*, /ai-gpu/*
+# Sub-routes: www.dataknox.io/third-party-maintenance/*, /buyers-guide/*, /ai-gpu/*, /lp/*
 name = "website"
 compatibility_date = "2026-04-29"
 main = "_worker.js"
 
 [[routes]]
 pattern = "www.dataknox.io/tpm_sitemap.xml"
+zone_name = "dataknox.io"
+
+[[routes]]
+pattern = "www.dataknox.io/lp"
+zone_name = "dataknox.io"
+
+[[routes]]
+pattern = "www.dataknox.io/lp/*"
 zone_name = "dataknox.io"
 
 [[routes]]
